@@ -17,7 +17,7 @@ export default createStore({
       state.cubeColor = color;
     },
     SET_SHOE_PROPERTY: (state, { propertyName, meshName, propertyValue }) => {
-      Vue.set(state[propertyName], meshName, propertyValue);
+      state[propertyName][meshName] = propertyValue;
     },
   },
   actions: {
