@@ -1,4 +1,5 @@
 <script>
+import { markRaw } from 'vue';
 import * as THREE from 'three';
 
 export default {
@@ -37,11 +38,11 @@ export default {
     },
   },
   created() {
-    this.camera = new THREE.PerspectiveCamera(this.fov, this.aspect, this.near, this.far);
+    this.camera = markRaw(new THREE.PerspectiveCamera(this.fov, this.aspect, this.near, this.far));
     this.camera.position.set(this.position.x, this.position.y, this.position.z);
   },
   render() {
-    return this.$scopedSlots.default({ camera: this.camera });
+    return this.$slots.default?.({ camera: this.camera });
   },
 };
 </script>

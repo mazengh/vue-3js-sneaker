@@ -5,6 +5,7 @@
 </template>
 
 <script>
+import { markRaw } from 'vue';
 import * as THREE from 'three';
 import EventBus from '@/event-bus';
 
@@ -57,7 +58,7 @@ export default {
     },
   },
   created() {
-    this.renderer = new THREE.WebGLRenderer({ antialias: true });
+    this.renderer = markRaw(new THREE.WebGLRenderer({ antialias: true }));
     this.renderer.setClearColor(this.clearColor);
   },
   mounted() {

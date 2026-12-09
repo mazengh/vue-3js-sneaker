@@ -1,4 +1,5 @@
 <script>
+import { markRaw } from 'vue';
 import * as THREE from 'three';
 import EventBus from '@/event-bus';
 
@@ -29,7 +30,7 @@ export default {
   watch: {
     elementsAreReady(ready) {
       if (ready) {
-        this.mesh = new THREE.Mesh(this.geometry, this.material);
+        this.mesh = markRaw(new THREE.Mesh(this.geometry, this.material));
         this.mesh.position.set(this.position.x, this.position.y, this.position.z);
         this.$emit('created', this.mesh);
 

@@ -1,5 +1,6 @@
 <script>
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
+import { markRaw } from 'vue';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import EventBus from '@/event-bus';
 
 export default {
@@ -20,7 +21,7 @@ export default {
     };
   },
   mounted() {
-    this.controls = new OrbitControls(this.camera, this.domElement);
+    this.controls = markRaw(new OrbitControls(this.camera, this.domElement));
     this.controls.update();
     this.controls.addEventListener('change', this.render);
   },

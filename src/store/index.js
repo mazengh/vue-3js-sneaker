@@ -1,9 +1,7 @@
 import Vue from 'vue';
-import Vuex from 'vuex';
+import { createStore } from "vuex";
 
-Vue.use(Vuex);
-
-export default new Vuex.Store({
+export default createStore({
   state: {
     cubeColor: 0xf687b3,
     shoeMeshColors: {},
@@ -19,7 +17,7 @@ export default new Vuex.Store({
       state.cubeColor = color;
     },
     SET_SHOE_PROPERTY: (state, { propertyName, meshName, propertyValue }) => {
-      Vue.set(state[propertyName], meshName, propertyValue);
+      state[propertyName][meshName] = propertyValue;
     },
   },
   actions: {

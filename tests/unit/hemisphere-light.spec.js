@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils';
+import { h, markRaw } from 'vue';
 import HemisphereLight from '@/components/3D/HemisphereLight';
 
 describe('three.js hemisphere light Vue component', () => {
@@ -6,12 +7,8 @@ describe('three.js hemisphere light Vue component', () => {
   let componentWrapper;
 
   beforeEach(() => {
-    wrapper = mount({
-      render() {
-        return <HemisphereLight scopedSlots={{ default: () => <div></div> }} />;
-      },
-    });
-    componentWrapper = wrapper.get(HemisphereLight);
+    wrapper = mount(HemisphereLight, { slots: { default: () => h('div') } });
+    componentWrapper = wrapper;
   });
 
   it('checks three.js perspective hemisphere light was emitted', () => {
