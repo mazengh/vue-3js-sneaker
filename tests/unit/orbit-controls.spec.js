@@ -12,13 +12,8 @@ describe('three.js perspective camera Vue component', () => {
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
     const domElement = document.createElement('CANVAS');
 
-    wrapper = mount({
-      render() {
-        return h(OrbitControls, { camera: markRaw(camera), domElement }, { default: () => h('div') });
-      },
-    });
-
-    componentWrapper = wrapper.get(OrbitControls);
+    wrapper = mount(OrbitControls, { props: { camera: markRaw(camera), domElement }, slots: { default: () => h('div') } });
+    componentWrapper = wrapper;
   });
 
   it('checks three.js oribit controls were created', () => {
@@ -32,6 +27,9 @@ describe('three.js perspective camera Vue component', () => {
     });
 
     // call controls reset function to trigger a change event
+    componentWrapper.vm.$data.controls.target.set(1, 2, 3);
+    componentWrapper.vm.$data.controls.update();
+    emitted = false;
     componentWrapper.vm.$data.controls.reset();
 
     expect(emitted).toBeTruthy();

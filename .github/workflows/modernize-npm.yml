@@ -7,7 +7,6 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,35 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: |
-          node .github/scripts/modernize-npm.cjs
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          npm audit --json > "$RUNNER_TEMP/audit.json" || true
-          node -e 'const r=require(process.env.RUNNER_TEMP+"/audit.json");if(!r.metadata?.vulnerabilities)throw Error(JSON.stringify(r));console.log("AUDIT_FINAL "+JSON.stringify(r.metadata.vulnerabilities));for(const [k,v] of Object.entries(r.vulnerabilities||{}))console.log("REMAINING "+JSON.stringify({name:k,severity:v.severity,range:v.range,fix:v.fixAvailable}));'
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm run build || echo BUILD_FAILED
-          npm test -- --reporter=dot || echo TEST_FAILED
-          git add -- package.json package-lock.json vite.config.mjs src tests
-          git diff --cached --binary > "$RUNNER_TEMP/migration.patch"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: verified-migration
-          path: |
-            ${{ runner.temp }}/migration.patch
-            ${{ runner.temp }}/audit.json
-  commit:
-    needs: validate
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: verified-migration
-          path: audit-output
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git apply --index audit-output/migration.patch
-          git diff --cached --quiet || { git commit -m "fix: preserve sneaker components and tests on Vite"; git push origin HEAD:refs/heads/security/modernize-npm-2026-12-09; }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm audit
+      - run: npm run build
+      - run: npm test -- --reporter=dot

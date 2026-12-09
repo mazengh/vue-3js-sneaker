@@ -7,12 +7,8 @@ describe('three.js hemisphere light Vue component', () => {
   let componentWrapper;
 
   beforeEach(() => {
-    wrapper = mount({
-      render() {
-        return h(HemisphereLight, {}, { default: () => h('div') });
-      },
-    });
-    componentWrapper = wrapper.get(HemisphereLight);
+    wrapper = mount(HemisphereLight, { slots: { default: () => h('div') } });
+    componentWrapper = wrapper;
   });
 
   it('checks three.js perspective hemisphere light was emitted', () => {
