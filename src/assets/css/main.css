@@ -1,10 +1,10 @@
 /* purgecss start ignore */
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
+@tailwind base;
+@tailwind components;
 /* purgecss end ignore */
 
 @import './spinner.css';
 
 /* purgecss start ignore */
-@import 'tailwindcss/utilities';
+@tailwind utilities;
 /* purgecss end ignore */
