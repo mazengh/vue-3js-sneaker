@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils';
+import { h, markRaw } from 'vue';
 import Scene from '@/components/3D/Scene';
 
 describe('three.js scene Vue component', () => {
@@ -18,7 +19,7 @@ describe('three.js scene Vue component', () => {
 
     const wrapper = mount({
       render() {
-        return <Scene scopedSlots={{ default: () => <div></div> }} />;
+        return h(Scene, {}, { default: () => h('div') });
       },
     });
     const componentWrapper = wrapper.get(Scene);

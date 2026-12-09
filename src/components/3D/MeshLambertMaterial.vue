@@ -1,4 +1,5 @@
 <script>
+import { markRaw } from 'vue';
 import * as THREE from 'three';
 import EventBus from '@/event-bus';
 
@@ -26,7 +27,7 @@ export default {
     },
   },
   beforeMount() {
-    this.material = new THREE.MeshLambertMaterial({ color: this.color });
+    this.material = markRaw(new THREE.MeshLambertMaterial({ color: this.color }));
     EventBus.$emit('materialCreated', { material: this.material, meshName: this.meshName });
   },
   render() {

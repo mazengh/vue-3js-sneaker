@@ -1,4 +1,5 @@
 <script>
+import { markRaw } from 'vue';
 import * as THREE from 'three';
 import EventBus from '@/event-bus';
 
@@ -36,7 +37,7 @@ export default {
     },
   },
   created() {
-    this.scene = new THREE.Scene();
+    this.scene = markRaw(new THREE.Scene());
   },
   mounted() {
     this.container = document.querySelector('.renderer');
@@ -47,7 +48,7 @@ export default {
     window.removeEventListener('resize', this.setupDimensions);
   },
   render() {
-    return this.$scopedSlots.default({
+    return this.$slots.default?.({
       scene: this.scene,
       addObject: this.addObject,
       dimensions: this.dimensions,

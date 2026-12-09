@@ -20,7 +20,6 @@
     "vite": "latest",
     "@vitejs/plugin-vue": "latest",
     "@vue/compiler-sfc": "^3.5.47",
-    "@vitejs/plugin-vue-jsx": "latest",
     "tailwindcss": "^3.4.19",
     "postcss": "^8.5.34",
     "autoprefixer": "^10.4.21",
@@ -33,5 +32,9 @@
   "engines": {
     "node": ">=24",
     "npm": ">=11"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }

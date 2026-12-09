@@ -1,4 +1,5 @@
 <script>
+import { markRaw } from 'vue';
 import * as THREE from 'three';
 import EventBus from '@/event-bus';
 
@@ -11,7 +12,7 @@ export default {
     };
   },
   created() {
-    this.manager = new THREE.LoadingManager();
+    this.manager = markRaw(new THREE.LoadingManager());
     this.manager.onStart = this.onStart;
     this.manager.onLoad = this.onLoad;
     this.manager.onError = this.onError;
@@ -29,7 +30,7 @@ export default {
     },
   },
   render() {
-    return this.$scopedSlots.default({
+    return this.$slots.default?.({
       manager: this.manager,
     });
   },

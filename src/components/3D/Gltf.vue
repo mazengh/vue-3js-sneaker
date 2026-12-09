@@ -1,4 +1,5 @@
 <script>
+import { markRaw } from 'vue';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import EventBus from '@/event-bus';
@@ -37,7 +38,7 @@ export default {
     };
   },
   created() {
-    this.loader = new GLTFLoader(this.manager);
+    this.loader = markRaw(new GLTFLoader(this.manager));
     this.load();
   },
   watch: {
@@ -57,7 +58,7 @@ export default {
   methods: {
     load() {
       this.loader.load(this.path, (gltf) => {
-        this.model = gltf.scene;
+        this.model = markRaw(gltf.scene);
         this.model.scale.set(this.scale, this.scale, this.scale);
         this.changeMeshColor();
         this.$emit('created', this.model);

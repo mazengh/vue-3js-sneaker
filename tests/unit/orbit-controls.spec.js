@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mount } from '@vue/test-utils';
+import { h, markRaw } from 'vue';
 import OrbitControls from '@/components/3D/OrbitControls';
 import EventBus from '@/event-bus';
 
@@ -13,13 +14,7 @@ describe('three.js perspective camera Vue component', () => {
 
     wrapper = mount({
       render() {
-        return (
-          <OrbitControls
-            camera={camera}
-            domElement={domElement}
-            scopedSlots={{ default: () => <div></div> }}
-          />
-        );
+        return h(OrbitControls, { camera: markRaw(camera), domElement }, { default: () => h('div') });
       },
     });
 

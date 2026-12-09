@@ -1,6 +1,5 @@
-<template functional>
-  <button class="color-button" v-on="listeners" :class="[data.class, data.staticClass]"></button>
-  <!-- :class="[data.class, data.staticClass]" -->
+<template>
+  <button class="color-button" type="button"></button>
 </template>
 
 <script>

@@ -1,4 +1,5 @@
 <script>
+import { markRaw } from 'vue';
 import * as THREE from 'three';
 import EventBus from '@/event-bus';
 
@@ -28,7 +29,7 @@ export default {
     };
   },
   beforeMount() {
-    this.geometry = new THREE.BoxGeometry(this.width, this.height, this.depth);
+    this.geometry = markRaw(new THREE.BoxGeometry(this.width, this.height, this.depth));
     EventBus.$emit('geometryCreated', { geometry: this.geometry, meshName: this.meshName });
   },
   render() {
